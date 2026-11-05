@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cauê Candeloro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: coluna de leitura à esquerda, linha do tempo vertical, grade de projetos, stack em tabela. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#151a24; --muted:#5b6474;
+  --line:#dde1e8; --accent:#2f5bd3; --accent-soft:#e7edfc; --warm:#c7741c;
+  --display:"Sora", system-ui, sans-serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f131b; --surface:#161c27; --ink:#e6e9ef; --muted:#9aa3b2;
+    --line:#273042; --accent:#7f9cff; --accent-soft:#1d2840; --warm:#e9a259;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f131b; --surface:#161c27; --ink:#e6e9ef; --muted:#9aa3b2;
+  --line:#273042; --accent:#7f9cff; --accent-soft:#1d2840; --warm:#e9a259;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo{font:600 15px var(--display);color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--ink)}
+@media (max-width:720px){nav{display:none}}
+
+.hero{padding:64px 0 48px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.eyebrow{font:500 13px var(--mono);color:var(--accent);margin:0 0 12px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.02em}
+.hero p.personal{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:60ch;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0f131b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0f131b}}
+.avatar{width:168px;height:168px;border-radius:50%;background:var(--accent-soft);border:1px solid var(--line);object-fit:cover;box-shadow:0 0 0 6px var(--accent-soft)}
+.milestones{list-style:none;margin:0;padding:28px 0 8px;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid var(--line)}
+.milestones li{position:relative;display:flex;flex-direction:column;gap:2px;padding:26px 16px 0 0}
+.milestones li::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--line)}
+.milestones li::after{content:"";position:absolute;top:1px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+.milestones li.current::after{background:var(--warm)}
+.milestones time{font:600 18px var(--display);font-variant-numeric:tabular-nums}
+.milestones li.current time{color:var(--warm)}
+.milestones strong{font-weight:600;font-size:15px}
+.milestones span{font-size:13.5px;color:var(--muted);line-height:1.4}
+@media (max-width:720px){
+  .milestones{grid-template-columns:1fr;gap:18px}
+  .milestones li{padding:0 0 0 26px}
+  .milestones li::before{top:6px;bottom:-24px;left:5px;right:auto;width:2px;height:auto}
+  .milestones li:last-child::before{display:none}
+  .milestones li::after{top:4px}
+}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding-top:40px}.avatar{width:96px;height:96px;font-size:32px;order:-1}}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:28px}
+.sec-head p{margin:0;color:var(--muted);font-size:15px}
+
+/* Linha do tempo */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.job{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:22px 0;border-bottom:1px dashed var(--line)}
+.job:last-child{border-bottom:0}
+.when{font:500 13px/1.5 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.when .now{display:inline-block;margin-top:6px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:99px;font-size:12px}
+.job h3{font-size:18px}
+.job .org{color:var(--muted);font-size:15px;margin:2px 0 10px}
+.job ul{margin:0 0 12px;padding-left:18px}
+.job li{margin:4px 0;max-width:68ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.tags li{font:400 12.5px var(--mono);padding:3px 9px;border-radius:6px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.dur{color:var(--muted);font-size:12px}
+.roles{list-style:none;margin:0 0 14px;padding:0 0 0 14px;border-left:2px solid var(--accent);display:grid;gap:6px}
+.roles li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.roles strong{font-weight:600}
+.roles span{font:12.5px var(--mono);color:var(--muted)}
+.ctx{margin:0 0 10px;max-width:68ch}
+.job h4{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:18px 0 8px}
+.proj{margin:0;padding-left:18px}
+.proj ul{margin:6px 0 0;padding-left:18px}
+.tags.comp li{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+@media (max-width:640px){.job{grid-template-columns:1fr;gap:6px}}
+
+/* Stack */
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.group h3{font-size:13px;margin-bottom:12px;line-height:1.4;color:var(--muted);font-family:var(--mono);font-weight:500}
+
+/* Formação */
+.edu{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:720px}
+.edu li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.edu strong{display:block;font-weight:600}
+.edu span{color:var(--muted);font-size:14.5px}
+.edu time{font:500 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Contato */
+.clist{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:560px}
+.clist li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:15px;flex-wrap:wrap}
+.clist span{color:var(--muted)}
+
+footer{padding:28px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">cauecandeloro</a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#trajetoria">Trajetória</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#aprendendo">Aprendendo</a></li>
+        <li><a href="#formacao">Formação</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="inicio">
+  <div class="hero">
+    <div>
+      <h1>Cauê Candeloro</h1>
+      <p class="personal">São Carlos, SP · Casado · <span id="idade">37</span> anos</p>
+      <p class="lead">Inteligência de negócios para aprimorar processos e criar soluções orientadas por dados.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/caue-candeloro">LinkedIn</a>
+        <a class="btn" href="https://github.com/cauecandeloro">GitHub</a>
+        <a class="btn" href="CV-Caue-Candeloro.pdf" download="CV-Caue-Candeloro.pdf">Baixar CV (PDF)</a>
+      </div>
+    </div>
+    <img class="avatar" src="avatar.jpg" alt="Foto de Cauê Candeloro" width="168" height="168">
+  </div>
+  <ol class="milestones" aria-label="Marcos da carreira, de 2007 a 2026">
+    <li><time>2007</time><strong>Dia System</strong><span>Início em suporte de sistemas</span></li>
+    <li><time>2011</time><strong>Grupo Linx</strong><span>Relacionamento com montadoras</span></li>
+    <li><time>2012</time><strong>UAB Motors</strong><span>Analista de Sistemas Sênior</span></li>
+    <li><time>2014</time><strong>Freelancer</strong><span>Consultoria em BI</span></li>
+    <li><time>2016</time><strong>Solcast</strong><span>Sócio-Fundador</span></li>
+    <li class="current"><time>2026</time><strong>EmPulso</strong><span>Consultoria em dados e BI</span></li>
+  </ol>
+
+  <section id="trajetoria">
+    <div class="sec-head">
+      <h2>Trajetória profissional</h2>
+      <p>Do mais recente para o mais antigo</p>
+    </div>
+    <ol class="timeline">
+      <li class="job">
+        <div class="when">ago 2026 – atual<br><span class="now">atual</span></div>
+        <div>
+          <h3>EmPulso</h3>
+          <p class="org">São Carlos, SP · Remoto · Consultoria em dados e BI</p>
+          <ol class="roles" aria-label="Cargos">
+            <li><strong>Fundador e Consultor de Dados e BI</strong><span>desde ago 2026</span></li>
+          </ol>
+          <p class="ctx">Conduzo projetos de consultoria em dados e business intelligence, ajudando empresas a transformar dados operacionais em informações para a tomada de decisão.</p>
+          <h4>Atuação</h4>
+          <ul class="proj">
+            <li>Diagnóstico de necessidades de negócio e definição de indicadores.</li>
+            <li>Modelagem de dados e documentação técnica.</li>
+            <li>Desenvolvimento de ETL, dashboards e relatórios gerenciais.</li>
+            <li>Migração de soluções de BI entre plataformas.</li>
+          </ul>
+          <h4>Projetos de destaque</h4>
+          <ul class="proj">
+            <li><strong>Consultoria para o grupo Automob (em andamento).</strong> Atuação em conjunto com a equipe de tecnologia do maior e mais diversificado grupo de concessionárias do país, com mais de 200 unidades e 38 marcas. A empresa é listada em bolsa e pertence ao grupo Simpar.</li>
+          </ul>
+          <h4>Tecnologias</h4>
+          <ul class="tags"><li>Power BI</li><li>QlikView</li><li>SQL</li><li>Pacote Office</li><li>Inteligência artificial</li></ul>
+          <h4>Competências desenvolvidas</h4>
+          <ul class="tags comp"><li>Empreendedorismo</li><li>Business intelligence</li><li>Análise de dados</li><li>Tratamento de dados</li><li>Inteligência artificial</li></ul>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">abr 2016 – ago 2026<br><span class="dur">10 anos e 5 meses</span></div>
+        <div>
+          <h3>Solcast Soluções Inteligentes em TI</h3>
+          <p class="org">Jaboticabal, SP · Remoto · Desenvolvimento de software e BI</p>
+          <ol class="roles" aria-label="Cargos">
+            <li><strong>Sócio-Fundador</strong><span>abr 2016 – ago 2026</span></li>
+          </ol>
+          <p class="ctx">A Solcast nasceu com a chegada de novas demandas de desenvolvimento, além das de business intelligence. Fundei a empresa com mais um sócio para criar soluções inteligentes para o mercado.</p>
+          <p class="ctx">Eu respondia por todas as demandas do segmento automotivo: levantava requisitos com os clientes, alinhava as demandas com a equipe técnica, validava as entregas e conduzia a implantação e o acompanhamento.</p>
+          <p class="ctx">Com a entrada de um novo sócio, passamos a explorar novos mercados e novas ferramentas, até criar nosso próprio produto, o Solcast BI.</p>
+          <h4>Projetos de destaque</h4>
+          <ul class="proj">
+            <li><strong>Solcast BI.</strong> Criação de uma plataforma de BI as a Service (BIaaS) desenvolvida em Power BI, usada por mais de 50 empresas de diferentes segmentos.</li>
+            <li><strong>Cortex.</strong> Desenvolvimento de um software de gestão da cadeia de suprimentos voltado ao setor automotivo.</li>
+            <li><strong>Integrações para o setor automotivo.</strong> Atuação direta no desenvolvimento de integrações com Salesforce, ViaNuvem e outras aplicações de mercado.</li>
+          </ul>
+          <h4>Tecnologias</h4>
+          <ul class="tags"><li>Power BI</li><li>Apache Hop</li><li>PostgreSQL</li><li>Inteligência artificial</li></ul>
+          <h4>Competências desenvolvidas</h4>
+          <ul class="tags comp"><li>Empreendedorismo</li><li>Administração de empresas</li><li>Finanças empresariais</li><li>Desenvolvimento em Power BI</li><li>Ferramentas de ETL</li><li>IA aplicada ao dia a dia</li></ul>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">set 2014 – mar 2016<br><span class="dur">1 ano e 7 meses</span></div>
+        <div>
+          <h3>Freelancer</h3>
+          <p class="org">Jaboticabal, SP · Remoto · Consultoria para o setor automotivo</p>
+          <ol class="roles" aria-label="Cargos">
+            <li><strong>Consultor em Business Intelligence</strong><span>set 2014 – mar 2016</span></li>
+          </ol>
+          <p class="ctx">Ao deixar São Paulo e voltar para minha cidade natal, passei a atuar como consultor independente, principalmente em projetos de BI para o setor automotivo.</p>
+          <p class="ctx">Trabalhei com grandes grupos de concessionárias do Brasil, apoiando as equipes internas no desenvolvimento de integrações e de dashboards de indicadores.</p>
+          <h4>Projetos de destaque</h4>
+          <ul class="proj">
+            <li><strong>Consultoria para grupos de concessionárias.</strong> Projetos realizados em 7 grandes grupos do país: Caltabiano, Rodobens, Águia Branca, Servopa, Canopus, Umuarama e Saga Motors.</li>
+          </ul>
+          <h4>Tecnologias</h4>
+          <ul class="tags"><li>QlikView</li><li>SQL</li><li>Excel avançado</li></ul>
+          <h4>Competências desenvolvidas</h4>
+          <ul class="tags comp"><li>Gestão de clientes</li><li>Trabalho autônomo</li><li>Desenvolvimento sob demanda</li></ul>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">abr 2012 – ago 2014<br><span class="dur">2 anos e 5 meses</span></div>
+        <div>
+          <h3>UAB Motors</h3>
+          <p class="org">São Paulo, SP · Presencial · Grupo de concessionárias de veículos</p>
+          <ol class="roles" aria-label="Cargos">
+            <li><strong>Analista de Sistemas Sênior</strong><span>abr 2012 – ago 2014</span></li>
+          </ol>
+          <p class="ctx">Em busca de novos desafios, migrei para o lado das concessionárias e passei a integrar o time de sistemas da UAB Motors, um grande grupo do setor. Atendia às demandas dos usuários dos DMS Sisdia e NBS, tanto na ponta quanto no back office.</p>
+          <p class="ctx">Foi aqui que tive meu primeiro contato com business intelligence. O grupo analisava seus indicadores de resultado no QlikView e, como eu já conhecia o banco de dados do DMS, aprendi a ferramenta e passei a desenvolver os dashboards.</p>
+          <p class="ctx">Depois, a empresa foi adquirida pela Group 1 Automotive, multinacional americana com sede em Houston, Texas. Participei ativamente dos processos internos de TI durante toda a transição, colaborando para a integração e a continuidade da operação.</p>
+          <h4>Projetos de destaque</h4>
+          <ul class="proj">
+            <li><strong>Dashboards de indicadores.</strong> Desenvolvimento e manutenção de mais de 30 dashboards para as áreas comercial, pós-venda, fiscal, contábil, planejamento, controladoria, financeiro e RH.</li>
+            <li><strong>Implantação do DMS NBS.</strong> Participação em todo o processo de implantação do novo sistema em várias concessionárias do grupo.</li>
+            <li><strong>Integração a um grupo multinacional.</strong> Atuação na transição de TI após a aquisição pela Group 1 Automotive.</li>
+            <li><strong>Auditorias.</strong> Participação no processo de auditoria SOX e em auditorias conduzidas por PwC e Deloitte.</li>
+            <li><strong>Atendimento aos usuários.</strong> Suporte ativo às demandas de mais de 20 concessionárias.</li>
+          </ul>
+          <h4>Tecnologias</h4>
+          <ul class="tags"><li>QlikView</li><li>SQL</li><li>Excel avançado</li><li>Sisdia</li><li>NBS</li></ul>
+          <h4>Competências desenvolvidas</h4>
+          <ul class="tags comp"><li>Operação de grupos de concessionárias</li><li>Liderança de equipe</li><li>Tratamento de dados</li><li>Desenvolvimento de dashboards</li><li>Vivência em ambiente multinacional</li><li>Inglês intermediário (leitura e escrita)</li></ul>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">jan 2011 – mar 2012<br><span class="dur">1 ano e 3 meses</span></div>
+        <div>
+          <h3>Grupo Linx</h3>
+          <p class="org">São Paulo, SP · Híbrido · Tecnologia para o setor automotivo</p>
+          <ol class="roles" aria-label="Cargos">
+            <li><strong>Relacionamento com Mercado</strong><span>jan 2011 – mar 2012</span></li>
+          </ol>
+          <p class="ctx">O Grupo Linx entrou no mercado de tecnologia automotiva com a aquisição da Dia System e de outras desenvolvedoras de DMS. Com essa mudança, passei a integrar o núcleo de relacionamento com o mercado, atendendo diretamente às demandas das montadoras de veículos.</p>
+          <p class="ctx">Nesse período, ampliei minha atuação para outras montadoras além da Toyota e tive bastante contato com o dia a dia das concessionárias.</p>
+          <h4>Projetos de destaque</h4>
+          <ul class="proj">
+            <li><strong>Requisitos com montadoras.</strong> Levantamento de requisitos de projetos em conjunto com montadoras como Volkswagen, Renault e Honda.</li>
+            <li><strong>Novos DMS do mercado.</strong> Conheci outros sistemas de gestão usados no setor, como o Apollo.</li>
+          </ul>
+          <h4>Competências desenvolvidas</h4>
+          <ul class="tags comp"><li>Relacionamento com montadoras</li><li>Visão comercial</li><li>Gerenciamento de projetos</li><li>Gestão de prazos</li><li>Alinhamento de demandas com equipes técnicas</li></ul>
+        </div>
+      </li>
+      <li class="job">
+        <div class="when">jul 2007 – dez 2010<br><span class="dur">3 anos e 6 meses</span></div>
+        <div>
+          <h3>Dia System Informática</h3>
+          <p class="org">Jaboticabal, SP · Presencial · Software de gestão para concessionárias</p>
+          <ol class="roles" aria-label="Cargos">
+            <li><strong>Analista de Suporte de Sistemas</strong><span>jul 2008 – dez 2010</span></li>
+            <li><strong>Estagiário em Suporte de Sistemas</strong><span>jul 2007 – jul 2008</span></li>
+          </ol>
+          <p class="ctx">A Dia System desenvolvia o Sisdia, sistema de gestão integrado (DMS) usado por concessionárias de veículos em todo o Brasil, e criava softwares sob demanda para montadoras, integrados ao Sisdia.</p>
+          <p class="ctx">Comecei no suporte aos usuários do Sisdia, resolvendo dúvidas e problemas do dia a dia das concessionárias. Efetivado como analista, passei a dar suporte às demais aplicações da empresa e a testar novas funcionalidades antes de cada entrega.</p>
+          <h4>Projetos de destaque</h4>
+          <ul class="proj">
+            <li><strong>Homologação do Sisdia na Toyota do Brasil.</strong> O Sisdia se tornou o DMS oficial da marca. Atuei na implantação e no suporte em concessionárias Toyota de diversas regiões do país.</li>
+            <li><strong>Sistemas de integração entre concessionárias e fábrica Toyota.</strong> Participei da implantação, dos testes e do levantamento de novos requisitos de quatro sistemas desenvolvidos pela Dia System:
+              <ul>
+                <li><b>SVT</b>, Sistema de Vendas Toyota: pedidos e vendas entre a rede e a fábrica.</li>
+                <li><b>SGMP</b>, Sistema de Gestão de Melhoria de Processos: indicadores de pós-venda.</li>
+                <li><b>TWS</b>, Sistema de Garantia Toyota: solicitações de garantia no pós-venda.</li>
+                <li><b>Quadro Eletrônico de Serviços</b>: organização e acompanhamento da oficina.</li>
+              </ul>
+            </li>
+          </ul>
+          <h4>Tecnologias</h4>
+          <ul class="tags"><li>SQL</li><li>Informix</li><li>4GL (leitura de código)</li><li>GeneXus (leitura de código)</li><li>Servidores Linux</li><li>Windows</li><li>Pacote Office</li></ul>
+          <h4>Competências desenvolvidas</h4>
+          <ul class="tags comp"><li>Atendimento ao cliente</li><li>Comunicação entre equipes</li><li>Ciclo de desenvolvimento de software</li><li>Levantamento de requisitos</li><li>Testes de software</li><li>Implantação de sistemas</li></ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="stack">
+    <div class="sec-head">
+      <h2>Tecnologias que uso</h2>
+      <p>Ferramentas da minha trajetória</p>
+    </div>
+    <div class="stack">
+      <div class="group">
+        <h3>B.I. e Análise</h3>
+        <ul class="tags"><li>Power BI</li><li>QlikView</li><li>Pacote Office</li></ul>
+      </div>
+      <div class="group">
+        <h3>Dados e ETL</h3>
+        <ul class="tags"><li>SQL</li><li>PostgreSQL</li><li>Oracle</li><li>Views</li><li>Procedures</li><li>DAX</li><li>Apache Hop</li><li>QlikView ETL</li></ul>
+      </div>
+      <div class="group">
+        <h3>IA</h3>
+        <ul class="tags"><li>Claude Code</li><li>GPT Codex</li></ul>
+      </div>
+      <div class="group">
+        <h3>DMS</h3>
+        <ul class="tags"><li>NBS</li><li>Apollo</li><li>Bravos</li><li>Dealernet</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="aprendendo">
+    <div class="sec-head">
+      <h2>Em aprofundamento</h2>
+      <p>O que estou estudando agora</p>
+    </div>
+    <div class="stack">
+      <div class="group">
+        <h3>B.I. e Análise</h3>
+        <ul class="tags"><li>Looker Studio</li><li>Tableau</li><li>Grafana</li></ul>
+      </div>
+      <div class="group">
+        <h3>Dados e ETL</h3>
+        <ul class="tags"><li>Microsoft Fabric</li><li>Python</li><li>Databricks</li></ul>
+      </div>
+      <div class="group">
+        <h3>IA</h3>
+        <ul class="tags"><li>Gemini</li><li>Copilot</li><li>DeepSeek</li></ul>
+      </div>
+      <div class="group">
+        <h3>QA - Automação</h3>
+        <ul class="tags"><li>Playwright</li><li>Cypress</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="sec-head">
+      <h2>Formação</h2>
+    </div>
+    <ul class="edu">
+      <li><div><strong>Bacharelado em Sistemas de Informação</strong><span>Faculdade de Educação São Luís</span></div><time>2011</time></li>
+      <li><div><strong>Gerenciamento de Escopo de Projetos</strong><span>Fundação Getúlio Vargas (EAD)</span></div><time>2015</time></li>
+    </ul>
+  </section>
+
+  <section id="contato">
+    <div class="sec-head">
+      <h2>Contato</h2>
+    </div>
+    <ul class="clist">
+        <li><span>E-mail</span><a href="mailto:cauecandeloro@gmail.com">cauecandeloro@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/caue-candeloro">linkedin.com/in/caue-candeloro</a></li>
+        <li><span>GitHub</span><a href="https://github.com/cauecandeloro">github.com/cauecandeloro</a></li>
+      </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Feito com HTML e CSS, hospedado gratuitamente no GitHub Pages.</div>
+</footer>
+
+<script>
+(function(){
+  var hoje = new Date();
+  var idade = hoje.getFullYear() - 1989 - (hoje.getMonth() < 8 ? 1 : 0);
+  document.getElementById('idade').textContent = idade;
+})();
+</script>
+</body>
+</html>
